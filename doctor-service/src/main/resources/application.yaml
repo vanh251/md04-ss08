@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: doctor-service
+
+server:
+  port: 8082
+
+resilience4j:
+  ratelimiter:
+    instances:
+      searchDoctorLimit:
+        limit-for-period: 5
+        limit-refresh-period: 10s
+        timeout-duration: 0
